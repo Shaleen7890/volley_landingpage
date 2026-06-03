@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Volley — Speak Any Language Fluently in 90 Days</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0f0e0c;--ink2:#3a3830;--ink3:#7a7568;
+  --paper:#faf9f6;--cream:#f3f0e8;--cream2:#ede9de;
+  --accent:#c84a1e;--accent2:#e8720d;--mint:#1a7a5c;
+  --r:12px;--rl:20px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:400;line-height:1.6;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:16px 5vw;background:rgba(250,249,246,0.92);backdrop-filter:blur(14px);border-bottom:0.5px solid rgba(0,0,0,0.08)}
+.logo{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-0.5px}
+.logo span{color:var(--accent)}
+.nav-pill{background:var(--ink);color:var(--paper);padding:10px 22px;border-radius:100px;font-size:14px;font-weight:500;text-decoration:none;cursor:pointer;border:none;transition:background .2s,transform .1s}
+.nav-pill:hover{background:var(--accent);transform:translateY(-1px)}
+
+/* TICKER */
+.ticker-wrap{overflow:hidden;padding:14px 0;background:var(--cream2);border-bottom:0.5px solid rgba(0,0,0,0.08);position:relative;z-index:50}
+.ticker-track{display:flex;animation:tickroll 22s linear infinite;width:max-content}
+.ticker-item{padding:0 28px;font-size:13px;font-weight:500;color:var(--ink3);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.ticker-item span:first-child{font-size:18px}
+@keyframes tickroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;padding:110px 5vw 60px;max-width:1200px;margin:0 auto}
+.hero-left{padding-right:3vw}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--cream);border:0.5px solid rgba(0,0,0,0.1);border-radius:100px;padding:5px 14px;font-size:12px;font-weight:500;color:var(--ink2);margin-bottom:22px}
+.edot{width:6px;height:6px;border-radius:50%;background:var(--mint)}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(44px,5vw,68px);font-weight:700;line-height:1.06;letter-spacing:-2px;color:var(--ink);margin-bottom:22px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{font-size:17px;color:var(--ink2);line-height:1.65;max-width:500px;margin-bottom:36px;font-weight:300}
+.hero-sub strong{font-weight:500;color:var(--ink)}
+.cta-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+.btn-primary{background:var(--accent);color:#fff;padding:15px 30px;border-radius:100px;font-size:15px;font-weight:500;text-decoration:none;border:none;cursor:pointer;box-shadow:0 4px 18px rgba(200,74,30,0.3);transition:background .2s,transform .15s,box-shadow .15s;letter-spacing:0.01em}
+.btn-primary:hover{background:#b03c14;transform:translateY(-2px);box-shadow:0 8px 28px rgba(200,74,30,0.35)}
+.btn-ghost{font-size:14px;color:var(--ink2);text-decoration:none;font-weight:500;display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer}
+.btn-ghost::after{content:'→';transition:transform .2s}
+.btn-ghost:hover::after{transform:translateX(4px)}
+.trust-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.trust-item{font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:6px}
+.tcheck{width:15px;height:15px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tcheck::after{content:'';display:block;width:3.5px;height:6px;border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(45deg) translate(-0.5px,-0.5px)}
+
+/* HERO RIGHT – phone */
+.hero-right{position:relative;display:flex;align-items:center;justify-content:center}
+.phone-wrap{position:relative;width:290px}
+.phone-frame{background:var(--ink);border-radius:36px;padding:11px;box-shadow:0 40px 80px rgba(0,0,0,0.25),0 0 0 1px rgba(255,255,255,0.07);position:relative;z-index:2}
+.phone-screen{background:#0a0a0a;border-radius:26px;overflow:hidden;height:560px;display:flex;flex-direction:column}
+.phone-notch{width:96px;height:24px;background:var(--ink);border-radius:0 0 16px 16px;margin:0 auto;z-index:3}
+.phone-content{flex:1;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+.phone-hdr{display:flex;align-items:center;justify-content:space-between}
+.plogo{font-family:'Fraunces',serif;font-size:15px;font-weight:700;color:#fff}
+.cb{border-radius:16px 16px 16px 4px;padding:11px 13px;font-size:12px;line-height:1.5;max-width:88%}
+.cb-ai{background:#1a1a1a;color:#e8e5de}
+.cb-ai .cbn{font-size:10px;color:#6b6860;margin-bottom:4px;font-weight:500}
+.cb-user{background:var(--accent);color:#fff;border-radius:16px 16px 4px 16px;align-self:flex-end}
+.dots-row{display:flex;align-items:center;gap:5px;padding:4px 0}
+.dot{width:5px;height:5px;border-radius:50%;background:#4a4845;animation:bounce 1.2s ease-in-out infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
+.phone-input{margin-top:auto;display:flex;align-items:center;gap:7px;background:#1a1a1a;border-radius:24px;padding:9px 13px}
+.phi{font-size:11px;color:#4a4845;flex:1}
+.pmic{width:28px;height:28px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px}
+.float-card{position:absolute;background:var(--paper);border-radius:var(--r);padding:10px 14px;box-shadow:0 8px 28px rgba(0,0,0,0.11);font-size:12px;z-index:10;border:0.5px solid rgba(0,0,0,0.06)}
+.fl{left:-75px;top:22%}.fr{right:-65px;bottom:22%}
+.fc-lbl{font-size:10px;color:var(--ink3);margin-bottom:2px}
+.fc-val{font-size:14px;font-weight:500;color:var(--ink)}
+.fstars{color:var(--accent2);letter-spacing:1px;font-size:12px}
+
+
+.float-card{
+animation:floaty 4s ease-in-out infinite;
+backdrop-filter:blur(8px);
+}
+.fr{transform:rotate(4deg)}
+.fl{transform:rotate(-4deg)}
+@keyframes floaty{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+}
+
+/* NUMBERS */
+.nums-bar{background:var(--ink);padding:56px 5vw}
+.nums-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.nval{font-family:'Fraunces',serif;font-size:48px;font-weight:700;color:var(--paper);letter-spacing:-2px;line-height:1;margin-bottom:5px}
+.nval span{color:var(--accent2)}
+.nlbl{font-size:12px;color:rgba(250,249,246,0.45)}
+
+/* SECTIONS */
+section{padding:80px 5vw}
+.inner{max-width:1100px;margin:0 auto}
+.sec-label{font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:14px}
+.sec-title{font-family:'Fraunces',serif;font-size:clamp(34px,4vw,50px);font-weight:700;line-height:1.1;letter-spacing:-1.5px;color:var(--ink);margin-bottom:14px}
+.sec-sub{font-size:16px;color:var(--ink2);line-height:1.65;max-width:560px;font-weight:300}
+
+/* HOW IT WORKS — ecomwize numbered feature rows */
+.how-row{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:center;margin-top:60px;border-radius:var(--rl);overflow:hidden;border:0.5px solid rgba(0,0,0,0.07)}
+.how-row:nth-child(even) .how-text{order:2}.how-row:nth-child(even) .how-visual{order:1}
+.how-text{padding:48px 44px;background:var(--paper)}
+.how-num-big{font-family:'Fraunces',serif;font-size:80px;font-weight:700;color:rgba(0,0,0,0.05);line-height:1;margin-bottom:-16px}
+.how-text h3{font-family:'Fraunces',serif;font-size:26px;font-weight:700;margin-bottom:12px;letter-spacing:-0.5px}
+.how-text p{font-size:14px;color:var(--ink2);line-height:1.7}
+.how-tag{display:inline-block;margin-top:16px;background:rgba(0,0,0,0.06);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:500;color:var(--ink2)}
+.how-visual{background:var(--cream);display:flex;align-items:center;justify-content:center;min-height:280px;padding:40px;font-size:48px}
+
+/* PROOF */
+.proof-section{background:var(--cream)}
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.proof-card{background:var(--paper);border-radius:var(--rl);padding:26px 22px;border:0.5px solid rgba(0,0,0,0.06)}
+.pstars{color:var(--accent2);margin-bottom:10px;font-size:14px;letter-spacing:1px}
+.pquote{font-size:14px;line-height:1.65;color:var(--ink2);margin-bottom:18px;font-style:italic;font-family:'Fraunces',serif;font-weight:300}
+.pperson{display:flex;align-items:center;gap:9px}
+.pavatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;color:#fff;flex-shrink:0}
+.pname{font-size:13px;font-weight:500}
+.pdetail{font-size:11px;color:var(--ink3)}
+
+/* COMPARE */
+.compare-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+.compare-col{border-radius:var(--rl);padding:30px 26px;border:0.5px solid rgba(0,0,0,0.08)}
+.compare-col.ours{background:var(--ink);color:var(--paper);border-color:transparent;box-shadow:0 20px 50px rgba(0,0,0,0.18)}
+.compare-col.theirs{background:var(--cream)}
+.compare-col h3{font-family:'Fraunces',serif;font-size:20px;font-weight:700;margin-bottom:18px;letter-spacing:-0.4px}
+.compare-col.ours h3{color:var(--paper)}.compare-col.theirs h3{color:var(--ink3)}
+.ci{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:0.5px solid rgba(255,255,255,0.07);font-size:13px;line-height:1.5}
+.compare-col.theirs .ci{border-color:rgba(0,0,0,0.06)}
+.ci:last-child{border-bottom:none}
+.ci-icon{flex-shrink:0;margin-top:2px;font-size:14px}
+.ck{color:var(--accent2)}.cx{color:#888}
+
+/* FAQ */
+.faq-section{background:var(--cream)}
+.faq-list{margin-top:44px;display:flex;flex-direction:column;gap:0;border:0.5px solid rgba(0,0,0,0.08);border-radius:var(--rl);overflow:hidden}
+.faq-item{background:var(--paper);border-bottom:0.5px solid rgba(0,0,0,0.07)}
+.faq-item:last-child{border-bottom:none}
+.faq-q{width:100%;background:none;border:none;padding:20px 24px;text-align:left;font-family:'Fraunces',serif;font-size:17px;font-weight:500;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;letter-spacing:-0.3px;transition:background .15s}
+.faq-q:hover{background:var(--cream)}
+.faq-q .farrow{font-size:18px;color:var(--ink3);transition:transform .25s;flex-shrink:0}
+.faq-q.open .farrow{transform:rotate(45deg)}
+.faq-a{font-size:14px;color:var(--ink2);line-height:1.7;padding:0 24px;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease}
+.faq-a.open{max-height:200px;padding:0 24px 18px}
+
+/* ── QUIZ OVERLAY ── */
+#quiz-overlay{
+  display:none;position:fixed;inset:0;z-index:999;
+  background:rgba(15,14,12,0.7);
+  align-items:center;justify-content:center;
+  backdrop-filter:blur(6px);
+  padding:20px;
+}
+#quiz-overlay.active{display:flex}
+#quiz-box{
+  background:var(--paper);border-radius:24px;
+  max-width:520px;width:100%;
+  padding:40px 36px 32px;
+  position:relative;
+  box-shadow:0 40px 80px rgba(0,0,0,0.3);
+  animation:popIn .25s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+#quiz-close{position:absolute;top:16px;right:20px;background:none;border:none;font-size:22px;cursor:pointer;color:var(--ink3);line-height:1}
+#quiz-close:hover{color:var(--ink)}
+
+/* Progress bar */
+.qprog-wrap{margin-bottom:28px}
+.qprog-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:12px;color:var(--ink3)}
+.qprog-bar{height:4px;background:var(--cream2);border-radius:100px;overflow:hidden}
+.qprog-fill{height:100%;background:var(--accent);border-radius:100px;transition:width .35s ease}
+
+/* Question screens */
+.q-screen{display:none}
+.q-screen.active{display:block}
+.q-headline{font-family:'Fraunces',serif;font-size:24px;font-weight:700;letter-spacing:-0.8px;color:var(--ink);margin-bottom:6px;line-height:1.2}
+.q-sub{font-size:14px;color:var(--ink3);margin-bottom:22px;font-weight:300}
+
+/* Option grid */
+.opt-grid{display:grid;gap:10px}
+.opt-grid.cols2{grid-template-columns:1fr 1fr}
+.opt-btn{
+  padding:13px 16px;border-radius:12px;border:1.5px solid rgba(0,0,0,0.1);
+  background:var(--paper);font-size:14px;font-weight:500;color:var(--ink);
+  cursor:pointer;text-align:left;transition:border-color .15s,background .15s;
+  display:flex;align-items:center;gap:10px;
+}
+.opt-btn:hover{border-color:var(--accent);background:rgba(200,74,30,0.04)}
+.opt-btn.selected{border-color:var(--accent);background:rgba(200,74,30,0.07);color:var(--accent)}
+.opt-icon{font-size:20px;flex-shrink:0}
+
+/* Result screen */
+#q-result{display:none;text-align:center}
+#q-result.active{display:block}
+.result-badge{display:inline-block;background:rgba(26,122,92,0.1);color:var(--mint);border-radius:100px;padding:6px 16px;font-size:13px;font-weight:500;margin-bottom:16px}
+.result-title{font-family:'Fraunces',serif;font-size:26px;font-weight:700;letter-spacing:-0.8px;color:var(--ink);margin-bottom:8px}
+.result-sub{font-size:14px;color:var(--ink2);margin-bottom:24px;line-height:1.6}
+.result-plan-card{background:var(--cream);border-radius:16px;padding:20px 22px;margin:0 0 24px;text-align:left;border:0.5px solid rgba(0,0,0,0.07)}
+.rpc-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.rpc-row:last-child{margin-bottom:0}
+.rpc-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.rpc-label{font-size:11px;color:var(--ink3);font-weight:500;margin-bottom:2px;text-transform:uppercase;letter-spacing:.06em}
+.rpc-val{font-size:14px;font-weight:500;color:var(--ink)}
+
+/* Email capture in result */
+.email-row{display:flex;gap:8px;margin-bottom:12px}
+.email-input{flex:1;padding:12px 16px;border-radius:10px;border:1.5px solid rgba(0,0,0,0.1);font-size:14px;color:var(--ink);background:var(--paper);outline:none;font-family:inherit}
+.email-input:focus{border-color:var(--accent)}
+.btn-result{width:100%;padding:14px;border-radius:100px;background:var(--accent);color:#fff;border:none;font-size:15px;font-weight:500;cursor:pointer;box-shadow:0 4px 16px rgba(200,74,30,0.3);transition:background .2s,transform .1s}
+.btn-result:hover{background:#b03c14;transform:translateY(-1px)}
+.result-note{font-size:12px;color:var(--ink3);margin-top:10px}
+
+/* BOTTOM CTA SECTION */
+.bottom-cta{background:linear-gradient(135deg,var(--ink) 60%,#1a1508);padding:90px 5vw;position:relative;overflow:hidden}
+.bottom-cta::before{content:'';position:absolute;top:-200px;right:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(200,74,30,0.1) 0%,transparent 70%);pointer-events:none}
+.bottom-inner{max-width:700px;margin:0 auto;text-align:center;position:relative;z-index:2}
+.bottom-cta .sec-label{color:rgba(250,249,246,0.35)}
+.bottom-cta .sec-title{color:var(--paper)}
+.bottom-cta .sec-sub{color:rgba(250,249,246,0.55);max-width:480px;margin:0 auto 40px}
+.quiz-steps-row{display:flex;align-items:center;justify-content:center;gap:0;margin:0 auto 36px;max-width:520px}
+.qs{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1}
+.qs-dot{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.07);border:0.5px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:12px;color:rgba(255,255,255,0.4);transition:all .2s}
+.qs-dot:hover{background:var(--accent);border-color:transparent;color:#fff}
+.qs-lbl{font-size:10px;color:rgba(255,255,255,0.3);font-weight:500;text-align:center}
+.qs-line{flex:1;height:0.5px;background:rgba(255,255,255,0.1);margin-bottom:20px}
+.open-quiz-btn{display:inline-block;background:var(--accent);color:#fff;padding:17px 44px;border-radius:100px;font-size:16px;font-weight:500;border:none;cursor:pointer;box-shadow:0 6px 22px rgba(200,74,30,0.38);transition:background .2s,transform .15s,box-shadow .15s;letter-spacing:.01em}
+.open-quiz-btn:hover{background:#b03c14;transform:translateY(-2px);box-shadow:0 10px 34px rgba(200,74,30,0.42)}
+.bcta-note{margin-top:18px;font-size:12px;color:rgba(255,255,255,0.3)}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(250,249,246,0.45);padding:44px 5vw;text-align:center}
+.flogo{font-family:'Fraunces',serif;font-size:26px;font-weight:700;color:var(--paper);margin-bottom:14px;letter-spacing:-1px}
+.flogo span{color:var(--accent)}
+footer p{font-size:12px;line-height:1.8}
+footer a{color:rgba(250,249,246,0.45);text-decoration:none}
+footer a:hover{color:var(--paper)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:100px;text-align:center}
+  .hero-right{display:flex;margin-top:40px}
+  .hero-sub,.cta-row,.trust-row{justify-content:center}
+  .how-row{grid-template-columns:1fr}
+  .how-row:nth-child(even) .how-text,.how-row:nth-child(even) .how-visual{order:unset}
+  .how-visual{min-height:160px}
+  .proof-grid,.compare-wrap{grid-template-columns:1fr}
+  .nums-inner{grid-template-columns:repeat(2,1fr)}
+  .quiz-steps-row{display:none}
+  .float-card{display:block}
+  #quiz-box{padding:32px 22px 26px}
+}
+@media(max-width:500px){
+  .nums-inner{grid-template-columns:1fr;text-align:left}
+  .opt-grid.cols2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- QUIZ OVERLAY -->
+<div id="quiz-overlay" role="dialog" aria-modal="true" aria-label="Build your fluency plan">
+  <div id="quiz-box">
+    <button id="quiz-close" onclick="closeQuiz()" aria-label="Close">✕</button>
+
+    <!-- Progress -->
+    <div class="qprog-wrap">
+      <div class="qprog-top">
+        <span id="prog-label">Question 1 of 5</span>
+        <span id="prog-pct">20%</span>
+      </div>
+      <div class="qprog-bar"><div class="qprog-fill" id="prog-fill" style="width:20%"></div></div>
+    </div>
+
+    <!-- Q1: Language -->
+    <div class="q-screen active" id="q1">
+      <p class="q-headline">Which language do you want to speak?</p>
+      <p class="q-sub">Pick one to start — you can add more later.</p>
+      <div class="opt-grid cols2">
+        <button class="opt-btn" onclick="pick(this,'lang','Spanish')"><span class="opt-icon">🇪🇸</span> Spanish</button>
+        <button class="opt-btn" onclick="pick(this,'lang','French')"><span class="opt-icon">🇫🇷</span> French</button>
+        <button class="opt-btn" onclick="pick(this,'lang','German')"><span class="opt-icon">🇩🇪</span> German</button>
+        <button class="opt-btn" onclick="pick(this,'lang','Japanese')"><span class="opt-icon">🇯🇵</span> Japanese</button>
+        <button class="opt-btn" onclick="pick(this,'lang','Italian')"><span class="opt-icon">🇮🇹</span> Italian</button>
+        <button class="opt-btn" onclick="pick(this,'lang','Portuguese')"><span class="opt-icon">🇵🇹</span> Portuguese</button>
+        <button class="opt-btn" onclick="pick(this,'lang','Korean')"><span class="opt-icon">🇰🇷</span> Korean</button>
+        <button class="opt-btn" onclick="pick(this,'lang','Mandarin')"><span class="opt-icon">🇨🇳</span> Mandarin</button>
+      </div>
+    </div>
+
+    <!-- Q2: Level -->
+    <div class="q-screen" id="q2">
+      <p class="q-headline">What's your current level?</p>
+      <p class="q-sub">Be honest — your tutor will know anyway 😊</p>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="pick(this,'level','Complete beginner')"><span class="opt-icon">🌱</span> Complete beginner — I know almost nothing</button>
+        <button class="opt-btn" onclick="pick(this,'level','Elementary')"><span class="opt-icon">📖</span> Elementary — I know some words and phrases</button>
+        <button class="opt-btn" onclick="pick(this,'level','Intermediate')"><span class="opt-icon">💬</span> Intermediate — I can hold basic conversations</button>
+        <button class="opt-btn" onclick="pick(this,'level','Upper intermediate')"><span class="opt-icon">🚀</span> Upper intermediate — I want to reach fluency</button>
+      </div>
+    </div>
+
+    <!-- Q3: Goal + blocker -->
+    <div class="q-screen" id="q3">
+      <p class="q-headline">Why do you want to learn?</p>
+      <p class="q-sub">Choose your main reason — and what's held you back.</p>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="pick(this,'goal','Travel & culture')"><span class="opt-icon">✈️</span> Travel & immerse in the culture</button>
+        <button class="opt-btn" onclick="pick(this,'goal','Work & career')"><span class="opt-icon">💼</span> Work — meetings, emails, clients</button>
+        <button class="opt-btn" onclick="pick(this,'goal','Family & relationships')"><span class="opt-icon">❤️</span> Family, partner or moving abroad</button>
+        <button class="opt-btn" onclick="pick(this,'goal','Personal challenge')"><span class="opt-icon">🏆</span> Personal challenge — always wanted to</button>
+      </div>
+    </div>
+
+    <!-- Q4: Time per day -->
+    <div class="q-screen" id="q4">
+      <p class="q-headline">How much time can you realistically practice each day?</p>
+      <p class="q-sub">Your plan intensity is built around this.</p>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="pick(this,'time','5–10 min')"><span class="opt-icon">⚡</span> 5–10 minutes — just enough to keep momentum</button>
+        <button class="opt-btn" onclick="pick(this,'time','15–20 min')"><span class="opt-icon">⏱</span> 15–20 minutes — a solid daily session</button>
+        <button class="opt-btn" onclick="pick(this,'time','30 min')"><span class="opt-icon">🔥</span> 30 minutes — I'm serious about this</button>
+        <button class="opt-btn" onclick="pick(this,'time','1 hour+')"><span class="opt-icon">💪</span> 1 hour+ — full immersion mode</button>
+      </div>
+    </div>
+
+    <!-- Q5: Target date -->
+    <div class="q-screen" id="q5">
+      <p class="q-headline">When do you want to have your first real conversation?</p>
+      <p class="q-sub">This sets your 90-day milestone in your plan.</p>
+      <div class="opt-grid">
+        <button class="opt-btn" onclick="pick(this,'target','3 months')"><span class="opt-icon">🎯</span> In 3 months — I want results fast</button>
+        <button class="opt-btn" onclick="pick(this,'target','6 months')"><span class="opt-icon">📅</span> In 6 months — steady and consistent</button>
+        <button class="opt-btn" onclick="pick(this,'target','1 year')"><span class="opt-icon">🌱</span> Within a year — no rush, just progress</button>
+        <button class="opt-btn" onclick="pick(this,'target','No deadline')"><span class="opt-icon">♾️</span> No specific deadline — just enjoying it</button>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="q-result">
+      <div class="result-badge">✓ Your plan is ready</div>
+      <p class="result-title" id="result-title">Your Spanish plan</p>
+      <p class="result-sub" id="result-sub">Based on your answers, here's the fastest path to fluency.</p>
+      <div class="result-plan-card" id="result-card">
+        <div class="rpc-row"><span class="rpc-icon">🌍</span><div><div class="rpc-label">Language</div><div class="rpc-val" id="r-lang">—</div></div></div>
+        <div class="rpc-row"><span class="rpc-icon">📊</span><div><div class="rpc-label">Starting level</div><div class="rpc-val" id="r-level">—</div></div></div>
+        <div class="rpc-row"><span class="rpc-icon">🎯</span><div><div class="rpc-label">Your goal</div><div class="rpc-val" id="r-goal">—</div></div></div>
+        <div class="rpc-row"><span class="rpc-icon">⏱</span><div><div class="rpc-label">Daily practice</div><div class="rpc-val" id="r-time">—</div></div></div>
+        <div class="rpc-row"><span class="rpc-icon">🏁</span><div><div class="rpc-label">Fluency milestone</div><div class="rpc-val" id="r-target">—</div></div></div>
+      </div>
+      <div class="email-row">
+        <input class="email-input" type="email" id="email-input" placeholder="Your email address" autocomplete="email"/>
+      </div>
+      <button class="btn-result" onclick="submitPlan()">Get my full plan + tutor match →</button>
+      <p class="result-note">Free first week · No credit card required · Cancel any time</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#"><span>V</span>olley</a>
+  <button class="nav-pill" onclick="openQuiz()">Build my plan →</button>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <div class="ticker-item"><span>🇪🇸</span>Spanish</div>
+    <div class="ticker-item"><span>🇫🇷</span>French</div>
+    <div class="ticker-item"><span>🇩🇪</span>German</div>
+    <div class="ticker-item"><span>🇯🇵</span>Japanese</div>
+    <div class="ticker-item"><span>🇮🇹</span>Italian</div>
+    <div class="ticker-item"><span>🇵🇹</span>Portuguese</div>
+    <div class="ticker-item"><span>🇰🇷</span>Korean</div>
+    <div class="ticker-item"><span>🇨🇳</span>Mandarin</div>
+    <div class="ticker-item"><span>🇦🇪</span>Arabic</div>
+    <div class="ticker-item"><span>🇷🇺</span>Russian</div>
+    <div class="ticker-item"><span>🇳🇱</span>Dutch</div>
+    <div class="ticker-item"><span>🇮🇳</span>Hindi</div>
+    <div class="ticker-item"><span>🇪🇸</span>Spanish</div>
+    <div class="ticker-item"><span>🇫🇷</span>French</div>
+    <div class="ticker-item"><span>🇩🇪</span>German</div>
+    <div class="ticker-item"><span>🇯🇵</span>Japanese</div>
+    <div class="ticker-item"><span>🇮🇹</span>Italian</div>
+    <div class="ticker-item"><span>🇵🇹</span>Portuguese</div>
+    <div class="ticker-item"><span>🇰🇷</span>Korean</div>
+    <div class="ticker-item"><span>🇨🇳</span>Mandarin</div>
+    <div class="ticker-item"><span>🇦🇪</span>Arabic</div>
+    <div class="ticker-item"><span>🇷🇺</span>Russian</div>
+    <div class="ticker-item"><span>🇳🇱</span>Dutch</div>
+    <div class="ticker-item"><span>🇮🇳</span>Hindi</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section style="padding:0">
+<div class="hero">
+  <div class="hero-left">
+    <div class="eyebrow"><span class="edot"></span>Private tutor + AI practice — finally together</div>
+    <h1>You'll actually<br/>speak <em>fluently.</em><br/>In 90 days.</h1>
+    <p class="hero-sub">Most apps keep you clicking through lessons for years. Volley pairs you with a <strong>real human tutor</strong> and an <strong>AI you can practice with daily</strong> — so your speaking progresses every single week.</p>
+    <div class="cta-row">
+      <button class="btn-primary" onclick="openQuiz()">Build my free plan →</button>
+      <a href="#how" class="btn-ghost">See how it works</a>
+    </div>
+    <div class="trust-row">
+      <div class="trust-item"><span class="tcheck"></span> No app downloads needed</div>
+      <div class="trust-item"><span class="tcheck"></span> 5-question quiz</div>
+      <div class="trust-item"><span class="tcheck"></span> Free first week</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="float-card fl">
+      <div class="fc-lbl">Progress streak</div>
+      <div class="fc-val">🔥 14 days</div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="phone-content">
+            <div class="phone-hdr"><div class="plogo">Volley</div><span style="font-size:18px">🇪🇸</span></div>
+            <div class="cb cb-ai"><div class="cbn">Sofia · your AI tutor</div>¡Hola! Let's practice ordering coffee. I'll play the barista — start whenever you're ready.</div>
+            <div class="cb cb-user">Quiero un café con leche, por favor.</div>
+            <div class="cb cb-ai"><div class="cbn">Sofia</div>¡Perfecto! Your pronunciation was great. One tweak — try "quisiera" instead of "quiero" to sound more natural.<br/><br/>¿Algo más?</div>
+            <div class="dots-row"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span style="font-size:10px;color:#4a4845;margin-left:4px">You're thinking…</span></div>
+            <div class="phone-input"><span class="phi">Reply in Spanish…</span><div class="pmic">🎙</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="float-card fr">
+      <div class="fstars">★★★★★</div>
+      <div class="fc-lbl">Maria T., 8 weeks in</div>
+      <div class="fc-val" style="font-size:12px;max-width:140px;font-weight:400;color:var(--ink2)">"First real conversation in Spanish."</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- NUMBERS -->
+<div class="nums-bar">
+  <div class="nums-inner">
+    <div><div class="nval">12<span>k+</span></div><div class="nlbl">Active learners</div></div>
+    <div><div class="nval">94<span>%</span></div><div class="nlbl">Report speaking improvement in week 4</div></div>
+    <div><div class="nval">4.9<span>★</span></div><div class="nlbl">Average tutor rating</div></div>
+    <div><div class="nval">90<span>d</span></div><div class="nlbl">Avg. time to first real conversation</div></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS — EcomWize numbered feature rows -->
+<section id="how">
+  <div class="inner">
+    <p class="sec-label">The system</p>
+    <h2 class="sec-title">Two things that actually make you fluent</h2>
+    <p class="sec-sub">Most apps give you one. We give you both — and they work together.</p>
+
+    <div class="how-row">
+      <div class="how-text">
+        <div class="how-num-big">01</div>
+        <h3>Your private tutor</h3>
+        <p>A real human tutor — handpicked to match your goal, level, and schedule. Weekly live sessions that push you to speak, make mistakes, and correct them in real time. The fastest path to fluency that exists.</p>
+        <span class="how-tag">Live 1-on-1 sessions</span>
+      </div>
+      <div class="how-visual">🧑‍🏫</div>
+    </div>
+
+    <div class="how-row">
+      <div class="how-text">
+        <div class="how-num-big">02</div>
+        <h3>Your AI practice partner</h3>
+        <p>Between sessions, your AI tutor is always on. Practice real conversations — ordering food, handling meetings, making friends — with instant feedback on grammar, pronunciation, and word choice. No judgment, available 24/7.</p>
+        <span class="how-tag">Daily AI practice</span>
+      </div>
+      <div class="how-visual">🤖</div>
+    </div>
+
+    <div class="how-row">
+      <div class="how-text">
+        <div class="how-num-big">03</div>
+        <h3>A plan built around you</h3>
+        <p>We don't give you a generic curriculum. Your tutor and AI both know your goals, weak spots, and schedule. Lessons and practice sessions connect — your tutor sees where you struggled and picks up exactly there.</p>
+        <span class="how-tag">Personalised every week</span>
+      </div>
+      <div class="how-visual">📈</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="proof-section">
+  <div class="inner">
+    <p class="sec-label">Real results</p>
+    <h2 class="sec-title">Learners who actually got there</h2>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="pstars">★★★★★</div>
+        <p class="pquote">"After 3 years of Duolingo I could read menus but couldn't hold a 2-minute conversation. Eight weeks with Volley and I spent a weekend in Mexico City speaking only Spanish."</p>
+        <div class="pperson"><div class="pavatar" style="background:#c84a1e">JR</div><div><div class="pname">James R.</div><div class="pdetail">Learning Spanish · San Francisco, CA</div></div></div>
+      </div>
+      <div class="proof-card">
+        <div class="pstars">★★★★★</div>
+        <p class="pquote">"I needed business French for a client in Paris. Three months later I ran a whole meeting in French. My manager was shocked."</p>
+        <div class="pperson"><div class="pavatar" style="background:#1a7a5c">KP</div><div><div class="pname">Kavya P.</div><div class="pdetail">Learning French · New York, NY</div></div></div>
+      </div>
+      <div class="proof-card">
+        <div class="pstars">★★★★★</div>
+        <p class="pquote">"I'm 52 and thought I was too old to learn. The daily AI practice between sessions kept me consistent. I'm genuinely fluent in Italian now."</p>
+        <div class="pperson"><div class="pavatar" style="background:#1e4fc8">DM</div><div><div class="pname">David M.</div><div class="pdetail">Learning Italian · Chicago, IL</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section>
+  <div class="inner">
+    <p class="sec-label">Why Volley</p>
+    <h2 class="sec-title">The gap between apps<br/>and actual fluency</h2>
+    <p class="sec-sub">Language apps are great at selling subscriptions. They're not great at making you speak.</p>
+    <div class="compare-wrap">
+      <div class="compare-col theirs">
+        <h3>Other apps</h3>
+        <div class="ci"><span class="ci-icon cx">✗</span><span>Grammar drills that don't survive a real conversation</span></div>
+        <div class="ci"><span class="ci-icon cx">✗</span><span>No human feedback on your speaking mistakes</span></div>
+        <div class="ci"><span class="ci-icon cx">✗</span><span>Gamified streaks that reward logging in, not improving</span></div>
+        <div class="ci"><span class="ci-icon cx">✗</span><span>Generic curriculum — same path for everyone</span></div>
+        <div class="ci"><span class="ci-icon cx">✗</span><span>Years of lessons before your first real conversation</span></div>
+      </div>
+      <div class="compare-col ours">
+        <h3>Volley</h3>
+        <div class="ci"><span class="ci-icon ck">✓</span><span>Real conversations with AI — from day one</span></div>
+        <div class="ci"><span class="ci-icon ck">✓</span><span>Human tutor who catches what the AI misses</span></div>
+        <div class="ci"><span class="ci-icon ck">✓</span><span>Progress tracking tied to real speaking ability</span></div>
+        <div class="ci"><span class="ci-icon ck">✓</span><span>Your plan built around your actual goal and schedule</span></div>
+        <div class="ci"><span class="ci-icon ck">✓</span><span>First real conversation milestone: 90 days or less</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="inner">
+    <p class="sec-label">Common questions</p>
+    <h2 class="sec-title">The honest answers</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How much time does this take each day? <span class="farrow">+</span></button>
+        <div class="faq-a">Most learners do 15–20 minutes of AI practice daily and one 50-minute tutor session per week. The AI practice is designed to fit into a lunch break or commute — no desk required.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What if I'm a complete beginner? <span class="farrow">+</span></button>
+        <div class="faq-a">Perfect. Our beginner track gives you 3–4 days of AI warmup before your first tutor session. You'll never feel lost — your tutor already knows where you are before you meet.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How are tutors chosen? <span class="farrow">+</span></button>
+        <div class="faq-a">We accept fewer than 1 in 12 applicants. Every tutor is a native speaker with professional teaching experience. We match you based on your goal, learning style, and schedule — not just availability.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What happens after the free week? <span class="farrow">+</span></button>
+        <div class="faq-a">You choose a plan that fits your pace: one or two tutor sessions per month plus unlimited AI practice. No hidden fees. You can pause or cancel any time.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Is this better than iTalki or Preply? <span class="farrow">+</span></button>
+        <div class="faq-a">Preply and iTalki are tutor marketplaces — great if you already know what you need. Volley is a coordinated system. Your AI practice and your tutor talk to each other. Progress in one feeds directly into the other.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">I've tried apps before and quit. Why is this different? <span class="farrow">+</span></button>
+        <div class="faq-a">Apps are easy to quit because there's no accountability. With Volley, your tutor knows when you haven't practiced. That human accountability — plus the genuine joy of a real conversation — is what keeps people going.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="bottom-cta" id="get-plan">
+  <div class="bottom-inner">
+    <p class="sec-label">Your plan, built in 5 minutes</p>
+    <h2 class="sec-title" style="color:var(--paper)">Answer 5 questions.<br/>Get your fluency roadmap.</h2>
+    <p class="sec-sub">We'll show you exactly which language, pace, and tutor type gives you the fastest path to your goal — and what your first 90 days looks like.</p>
+    <div class="quiz-steps-row">
+      <div class="qs"><div class="qs-dot">🌍</div><div class="qs-lbl">Language</div></div>
+      <div class="qs-line"></div>
+      <div class="qs"><div class="qs-dot">📊</div><div class="qs-lbl">Level</div></div>
+      <div class="qs-line"></div>
+      <div class="qs"><div class="qs-dot">🎯</div><div class="qs-lbl">Goal</div></div>
+      <div class="qs-line"></div>
+      <div class="qs"><div class="qs-dot">⏱</div><div class="qs-lbl">Time/day</div></div>
+      <div class="qs-line"></div>
+      <div class="qs"><div class="qs-dot">📅</div><div class="qs-lbl">Target</div></div>
+      <div class="qs-line"></div>
+      <div class="qs"><div class="qs-dot" style="background:var(--accent);color:#fff;border-color:transparent">✓</div><div class="qs-lbl">Your plan</div></div>
+    </div>
+    <button class="open-quiz-btn" onclick="openQuiz()">Build my free plan →</button>
+    <p class="bcta-note">Takes 5 minutes · No credit card required · Free first week included</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo"><span>V</span>olley</div>
+  <p>AI language coaching with real human tutors.</p>
+  <p style="margin-top:20px"><a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">Terms</a> &nbsp;·&nbsp; <a href="#">Contact</a></p>
+  <p style="margin-top:20px;font-size:11px">© 2026 Volley. Built for people who actually want to speak the language.</p>
+</footer>
+
+<script>
+// ── STATE ──
+const answers = {};
+let currentQ = 1;
+const totalQ = 5;
+
+// ── OPEN / CLOSE ──
+function openQuiz(){
+  document.getElementById('quiz-overlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+  resetQuiz();
+}
+function closeQuiz(){
+  document.getElementById('quiz-overlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.getElementById('quiz-overlay').addEventListener('click', function(e){
+  if(e.target === this) closeQuiz();
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeQuiz();
+});
+
+// ── PROGRESS ──
+function updateProgress(q){
+  const pct = Math.round((q / totalQ) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-label').textContent = 'Question ' + q + ' of ' + totalQ;
+}
+
+// ── PICK ──
+function pick(btn, key, value){
+  // clear siblings
+  btn.closest('.opt-grid').querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  answers[key] = value;
+  // auto-advance after short delay
+  setTimeout(() => advanceQ(), 280);
+}
+
+function advanceQ(){
+  const from = document.getElementById('q' + currentQ);
+  if(from){ from.classList.remove('active'); }
+  currentQ++;
+  if(currentQ <= totalQ){
+    const next = document.getElementById('q' + currentQ);
+    if(next){ next.classList.add('active'); }
+    updateProgress(currentQ);
+  } else {
+    showResult();
+  }
+}
+
+// ── RESULT ──
+function showResult(){
+  // hide progress bar header label
+  document.getElementById('prog-label').textContent = 'Your personalised plan';
+  document.getElementById('prog-fill').style.width = '100%';
+  document.getElementById('prog-pct').textContent = '100%';
+
+  // fill result card
+  document.getElementById('r-lang').textContent   = answers.lang    || '—';
+  document.getElementById('r-level').textContent  = answers.level   || '—';
+  document.getElementById('r-goal').textContent   = answers.goal    || '—';
+  document.getElementById('r-time').textContent   = answers.time    || '—';
+  document.getElementById('r-target').textContent = answers.target  || '—';
+
+  const lang = answers.lang || 'your language';
+  document.getElementById('result-title').textContent = 'Your ' + lang + ' plan';
+
+  const targetMap = {'3 months':'You\'re on track for fluency in 3 months.','6 months':'A 6-month plan, steady and consistent.','1 year':'A year of progress, milestone by milestone.','No deadline':'No rush — progress at your own pace.'};
+  document.getElementById('result-sub').textContent = (targetMap[answers.target] || 'Here\'s your personalised fluency roadmap.') + ' Your tutor match is ready.';
+
+  // show result panel
+  document.getElementById('q-result').classList.add('active');
+  document.getElementById('q-result').style.display = 'block';
+}
+
+function submitPlan(){
+  const email = document.getElementById('email-input').value.trim();
+  if(!email || !email.includes('@')){
+    document.getElementById('email-input').style.borderColor = 'var(--accent)';
+    document.getElementById('email-input').focus();
+    return;
+  }
+  // In production: POST to your backend / Klaviyo / etc.
+  // For now, redirect to Volley's real onboarding with params
+  const params = new URLSearchParams({
+    lang: answers.lang || '',
+    level: answers.level || '',
+    goal: answers.goal || '',
+    time: answers.time || '',
+    target: answers.target || '',
+    email: email
+  });
+  window.location.href = 'https://getvolley.ai/signup?' + params.toString();
+}
+
+function resetQuiz(){
+  currentQ = 1;
+  Object.keys(answers).forEach(k => delete answers[k]);
+  // hide all screens
+  document.querySelectorAll('.q-screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('q1').classList.add('active');
+  // clear selections
+  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  // hide result
+  const res = document.getElementById('q-result');
+  res.classList.remove('active');
+  res.style.display = 'none';
+  document.getElementById('email-input').value = '';
+  document.getElementById('email-input').style.borderColor = '';
+  updateProgress(1);
+}
+
+// ── FAQ ──
+function toggleFaq(btn){
+  const answer = btn.nextElementSibling;
+  const isOpen = answer.classList.contains('open');
+  // close all
+  document.querySelectorAll('.faq-a.open').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-q.open').forEach(b => b.classList.remove('open'));
+  if(!isOpen){
+    answer.classList.add('open');
+    btn.classList.add('open');
+  }
+}
+</script>
+</body>
+</html>
